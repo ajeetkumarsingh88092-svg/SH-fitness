@@ -1,0 +1,19 @@
+.hero-extra-btn{
+    margin-top:20px;
+}
+
+.exercise-btn{
+    display:inline-block;
+    padding:14px 28px;
+    border:2px solid #ffc400;
+    color:#ffc400;
+    border-radius:8px;
+    font-weight:800;
+    transition:.3s;
+    background:rgba(255,196,0,.08);
+}
+
+.exercise-btn:hover{
+    background:#ffc400;
+    color:#000;
+}

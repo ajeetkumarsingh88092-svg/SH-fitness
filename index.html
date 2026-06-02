@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shree Hari Fitness</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth}
+    :root{--yellow:#ffc400;--orange:#ff9500;--black:#030303;--dark:#090909;--card:rgba(10,10,10,.86);--line:rgba(255,255,255,.16);--text:#fff;--muted:#c9c9c9}
+    body{background:#030303;color:#fff;overflow-x:hidden} a{text-decoration:none;color:inherit}
+
+    header{position:fixed;top:0;left:0;width:100%;z-index:999;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}
+    .logo{display:flex;align-items:center;gap:12px}.logo-icon{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,var(--yellow),var(--orange));display:grid;place-items:center;color:#000;font-size:20px;font-weight:900;letter-spacing:-1px;box-shadow:0 0 25px rgba(255,196,0,.35)}.logo h2{font-size:20px;line-height:1;color:var(--yellow);letter-spacing:1px}.logo p{font-size:12px;letter-spacing:7px;font-weight:800;margin-top:5px}
+    nav{display:flex;gap:24px;align-items:center;font-size:13px;text-transform:uppercase;font-weight:800}nav a{padding:23px 0;position:relative}nav a:hover,nav a.active{color:var(--yellow)}nav a.active:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--yellow)}
+    .nav-btns{display:flex;gap:14px;align-items:center}.mini-btn{border:1px solid var(--line);padding:12px 22px;border-radius:7px;font-weight:800}.join{background:linear-gradient(135deg,var(--yellow),var(--orange));color:#000;padding:13px 24px;border-radius:7px;font-weight:900}
+
+    .hero{min-height:100vh;padding:95px 5% 28px;background:linear-gradient(90deg,rgba(0,0,0,.98) 0%,rgba(0,0,0,.78) 42%,rgba(0,0,0,.32) 100%),url('gym-bg.jpg') center/cover no-repeat;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;right:-12%;top:0;width:65%;height:100%;background:radial-gradient(circle,rgba(255,196,0,.32),transparent 58%);pointer-events:none}.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr .95fr;gap:25px;align-items:center;min-height:610px}.hero-text{padding-top:30px}.hero-text .small{color:var(--yellow);font-weight:800;letter-spacing:2px;margin-bottom:8px}.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(65px,8vw,115px);line-height:.88;font-style:italic;letter-spacing:2px;text-shadow:0 4px 22px rgba(0,0,0,.8)}.hero h1 span{color:var(--yellow)}.hero h3{font-size:32px;margin:14px 0 16px}.hero p{max-width:560px;color:#eee;line-height:1.75;font-size:17px}.ticks{display:flex;flex-wrap:wrap;gap:13px 24px;margin:18px 0;color:#e7e7e7}.ticks span:before{content:'✓';color:var(--yellow);border:1px solid var(--yellow);border-radius:50%;padding:0 4px;margin-right:8px}.actions{display:flex;gap:14px;align-items:center;margin-top:22px}.btn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--yellow),var(--orange));color:#000;font-weight:900;padding:13px 27px;border-radius:7px;border:none;cursor:pointer}.outline{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);padding:13px 25px;border-radius:7px;font-weight:800;background:rgba(0,0,0,.45)}
+    .insta{display:flex;align-items:center;gap:12px;margin-top:18px}.insta-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);display:grid;place-items:center;font-size:28px}.insta b{color:var(--yellow);font-size:20px}.insta span{display:block;color:#fff;font-size:16px}
+    .profile-row{display:flex;gap:14px;max-width:720px;margin-top:18px;border:1px solid var(--line);background:rgba(0,0,0,.55);border-radius:12px;padding:13px}.profile{flex:1;display:flex;gap:12px;align-items:center;border-right:1px solid var(--line)}.profile:last-child{border-right:0}.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover}.profile small{color:#ddd}.profile b{display:block;color:var(--yellow)}
+    .hero-img{height:620px;display:flex;align-items:end;justify-content:flex-end;position:relative;z-index:2}.hero-img img{height:620px;max-width:100%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 22px 55px rgba(0,0,0,.85))}
+
+    .stats{position:relative;z-index:3;margin-top:-10px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(5,5,5,.86);border:1px solid var(--line);border-radius:13px;overflow:hidden}.stat{padding:20px;text-align:center;border-right:1px solid var(--line)}.stat:last-child{border-right:0}.stat i{font-size:34px;color:var(--yellow);font-style:normal}.stat b{font-size:26px;margin-left:12px}.stat span{display:block;color:#ddd;margin-top:3px}
+
+    .dash{padding:12px 5% 55px;background:#050505}.dash-grid{display:grid;grid-template-columns:1.05fr 1.05fr .95fr .85fr 1.25fr;gap:12px}.panel{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:13px;padding:18px}.panel h2{font-size:22px;text-transform:uppercase;margin-bottom:15px}.panel h2 span{color:var(--yellow)}.panel p,.panel li{color:#d6d6d6;line-height:1.65;font-size:14px}.about-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}.about-icons div{text-align:center;font-size:11px;color:#ddd}.about-icons b{display:block;color:var(--yellow);font-size:25px}.owner-row{display:grid;grid-template-columns:1fr 1fr 1.4fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}.owner-row div{padding:8px;border-right:1px solid var(--line);font-size:12px}.owner-row div:last-child{border-right:0}.owner-row b{display:block;color:#fff}
+    table{width:100%;border-collapse:collapse;font-size:13px}td{border:1px solid rgba(255,255,255,.1);padding:9px;color:#ddd}td:first-child{color:var(--yellow);font-weight:900;width:70px}.view{display:block;width:max-content;margin:18px auto 0;border:1px solid var(--yellow);color:var(--yellow);padding:10px 28px;border-radius:6px;font-weight:900}
+    .videos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.video{height:72px;border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative;background:#111}.video img{width:100%;height:100%;object-fit:cover;opacity:.72}.play{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:#fff}.video span{position:absolute;left:8px;bottom:5px;font-size:12px}
+    .bmi-center{text-align:center}.bmi-circle{width:130px;height:130px;border:5px solid var(--yellow);border-radius:50%;display:grid;place-items:center;margin:15px auto;font-size:34px;font-weight:900;color:#fff}.bmi-center .view{margin-top:18px}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.plan{border:1px solid rgba(255,196,0,.45);border-radius:8px;padding:15px;text-align:center;position:relative}.plan.popular{border-color:var(--yellow);transform:scale(1.04)}.plan.popular:before{content:'MOST POPULAR';position:absolute;top:0;left:0;right:0;background:var(--yellow);color:#000;font-size:10px;font-weight:900;padding:4px}.plan.popular{padding-top:28px}.price{font-size:25px;color:var(--yellow);font-weight:900}.plan ul{list-style:none;text-align:left;margin:12px 0}.plan li{font-size:12px}.plan li:before{content:'✓';color:var(--yellow);margin-right:5px}.plan a{display:block;border:1px solid var(--yellow);color:var(--yellow);padding:8px;margin-top:10px;border-radius:5px;font-weight:800;font-size:12px}.plan.popular a{background:var(--yellow);color:#000}
+
+    section{padding:70px 5%;border-top:1px solid var(--line)}.title{text-align:center;margin-bottom:35px}.title h2{text-transform:uppercase;font-size:34px}.title span{color:var(--yellow)}.workout-grid,.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:14px;background:#0c0c0c;padding:22px}.day{color:#000;background:linear-gradient(135deg,var(--yellow),var(--orange));padding:10px 14px;border-radius:8px;font-weight:900;margin-bottom:14px}.card ul{padding-left:20px;color:#ddd;line-height:1.8}.gallery-grid img{width:100%;height:360px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+    .bmi-box{max-width:620px;margin:auto}.bmi-box input{width:100%;padding:13px;background:#050505;border:1px solid var(--line);border-radius:7px;color:#fff;margin-bottom:12px}.result{border:1px solid var(--line);padding:16px;border-radius:8px;margin-top:12px;color:#ddd}.contact{text-align:center}.contact p{color:#ddd;line-height:1.8}footer{padding:25px 5%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#aaa}
+
+    @media(max-width:1150px){nav{display:none}.hero-inner,.dash-grid{grid-template-columns:1fr}.hero-img{height:auto}.hero-img img{height:520px}.stats,.workout-grid,.gallery-grid{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}.profile-row{flex-direction:column}.profile{border-right:0;border-bottom:1px solid var(--line);padding-bottom:10px}}
+    @media(max-width:650px){.nav-btns{display:none}.hero h1{font-size:70px}.hero h3{font-size:24px}.stats,.workout-grid,.gallery-grid{grid-template-columns:1fr}.actions{flex-direction:column;align-items:flex-start}.about-icons{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="#home" class="logo"><div class="logo-icon">SH</div><div><h2>SHREE HARI</h2><p>FITNESS</p></div></a>
+  <nav><a class="active" href="#home">Home</a><a href="#about">About</a><a href="#workout">Workout</a><a href="#videos">Exercise Videos</a><a href="#bmi">BMI Calculator</a><a href="#diet">Diet Plan</a><a href="#transformation">Transformation</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+  <div class="nav-btns"><a href="#bmi" class="mini-btn">BMI</a><a href="#contact" class="join">JOIN NOW</a></div>
+</header>
+
+<main class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="small">SHREE HARI FITNESS</div>
+      <h1>TRANSFORM<br><span>YOUR BODY</span></h1>
+      <h3>TRANSFORM YOUR LIFE</h3>
+      <p>Welcome to Shree Hari Fitness, Sasamusa, Gopalganj. Train with discipline, expert guidance and proper workout plans.</p>
+      <div class="ticks"><span>Modern Equipment</span><span>Expert Trainers</span><span>Personalized Plans</span><span>Nutrition Guidance</span><span>Clean Facility</span><span>Flexible Timing</span></div>
+      <div class="profile-row">
+        <div class="profile"><img src="owner.jpg" class="avatar" alt="Aditya Singh"><div><small>Owner</small><b>Aditya Singh</b><small>Building Strength</small></div></div>
+        <div class="profile"><img src="trainer.jpg" class="avatar" alt="Ashok Sir"><div><small>Trainer</small><b>Ashok Sir</b><small>Expert Training</small></div></div>
+        <div class="profile"><div class="insta-icon">📸</div><div><small>Ajeet Singh</small><b>@fit_with_ajeet_01</b><small>Fitness Lifestyle & Motivation</small></div></div>
+      </div>
+      <div class="actions">
+   <a href="#contact" class="btn">JOIN NOW →</a>
+</div>
+
+
+      <div class="insta"><div class="insta-icon">📸</div><div><b>AJEET SINGH</b><span>@fit_with_ajeet_01</span></div></div>
+    </div>
+    <div class="insta">
+</div>
+
+<div class="hero-extra-btn">
+   <a href="#videos" class="exercise-btn">
+      💪 EXERCISE VIDEOS
+   </a>
+</div>
+    <div class="hero-img"><img src="ajeet.jpg" alt="Ajeet Singh biceps photo on right side of hero section"></div>
+  </div>
+</main>
+
+<div class="stats">
+  <div class="stat"><i>👥</i><b>500+</b><span>Happy Members</span></div>
+  <div class="stat"><i>🏋️</i><b>25+</b><span>Expert Trainers</span></div>
+  <div class="stat"><i>🏆</i><b>10+</b><span>Years Experience</span></div>
+  <div class="stat"><i>⭐</i><b>100%</b><span>Satisfaction</span></div>
+</div>
+
+<div class="dash">
+  <div class="dash-grid">
+    <div class="panel" id="about"><h2>About <span>Our Gym</span></h2><p>Shree Hari Fitness is a premium gym dedicated to helping you achieve your fitness goals. With modern equipment, expert guidance and personalized workout plans, we make your journey better and faster.</p><div class="about-icons"><div><b>🏋️</b>Modern Equipment</div><div><b>👤</b>Expert Trainers</div><div><b>🍎</b>Diet Nutrition</div><div><b>🛡️</b>Clean Facility</div></div><div class="owner-row"><div>Owner:<b>Aditya Singh</b></div><div>Trainer:<b>Ashok Sir</b></div><div>Location:<b>Sasamusa, Gopalganj, Bihar - 841505</b></div></div></div>
+    <div class="panel"><h2>6 Day <span>Workout</span> Schedule</h2><table><tr><td>MON</td><td>Chest & Triceps</td></tr><tr><td>TUE</td><td>Back & Biceps</td></tr><tr><td>WED</td><td>Shoulders & Abs</td></tr><tr><td>THU</td><td>Legs (Quads & Hamstrings)</td></tr><tr><td>FRI</td><td>Chest & Back</td></tr><tr><td>SAT</td><td>Arms (Biceps & Triceps) + Abs</td></tr><tr><td>SUN</td><td>Rest / Active Recovery</td></tr></table><a class="view" href="#workout">VIEW FULL PLAN →</a></div>
+    <div class="panel" id="videos"><h2>Exercise <span>Videos</span></h2><div class="videos"><a class="video" href="https://youtube.com/playlist?list=PL__S3BDn7pJEufbpjoUbIW9ap8_WdDq60&si=U0Uc575o_OhpyLtE" target="_blank"><img src="video1.jpg"><div class="play">▶</div><span>chest</span></a><a class="video" href="https://youtube.com/playlist?list=PL__S3BDn7pJGrE8Sg-wOYz6LZhwRiIu2Z&si=ySYRonzIGKKWViOR" target="_blank"><img src="video2.jpg"><div class="play">▶</div><span>back</span></a><a class="video" href="https://youtube.com/playlist?list=PL__S3BDn7pJHKh5sU-6bAUQj12hrYrEV8&si=NNkBOrccsoyO65yY" target="_blank"><img src="video3.jpg"><div class="play">▶</div><span>leg</span></a><a class="video" href="https://youtube.com/playlist?list=PL__S3BDn7pJESM_nPssrmgpmikuzUoAam&si=L-O9SEyaPk7YDs2l" target="_blank"><img src="video4.jpg"><div class="play">▶</div><span>triceps</span></a><a class="video" href="https://youtube.com/playlist?list=PL__S3BDn7pJHgE5XurmWedowGOubpL-EE&si=ZH-sqdupKug4Ahbf" target="_blank"><img src="video5.jpg"><div class="play">▶</div><span>Bicep</span></a><a class="video" href="https://youtube.com/playlist?list=PL__S3BDn7pJGuowWfJQ0FNRFkSvMCQk9Z&si=gQ7tOXuQKeI_wgqF" target="_blank"><img src="video6.jpg"><div class="play">▶</div><span>Shoulder</span></a></div><a class="view" href="#">VIEW ALL VIDEOS →</a></div>
+    <div class="panel bmi-center"><h2>BMI Calculator</h2><div class="bmi-circle">BMI</div><p>Check your BMI and know your body health status.</p><a class="view" href="#bmi">CALCULATE NOW</a></div>
+    <div class="panel"><h2>Membership <span>Plans</span></h2><div class="plans"><div class="plan"><h3>BASIC</h3><div class="price">₹999</div><p>/ Month</p><ul><li>Gym Access</li><li>Basic Equipment</li><li>1 Trainer Session</li></ul><a href="#contact">JOIN NOW</a></div><div class="plan popular"><h3>PREMIUM</h3><div class="price">₹2499</div><p>/ 3 Months</p><ul><li>Gym Access</li><li>All Equipment</li><li>3 Trainer Sessions</li><li>Diet Plan</li></ul><a href="#contact">JOIN NOW</a></div><div class="plan"><h3>ELITE</h3><div class="price">₹7999</div><p>/ Year</p><ul><li>Gym Access</li><li>All Equipment</li><li>Unlimited Trainer</li><li>Diet Plan</li></ul><a href="#contact">JOIN NOW</a></div></div></div>
+  </div>
+</div>
+
+<section id="workout"><div class="title"><h2>Full <span>Workout Plan</span></h2><p>Complete 6 day workout routine.</p></div><div class="workout-grid"><div class="card"><div class="day">Monday — Chest & Triceps</div><ul><li>Flat Bench Press — 4×8–10</li><li>Incline Dumbbell Press — 3×10–12</li><li>Cable Chest Fly — 3×12</li><li>Tricep Dips — 3×10</li><li>Tricep Pushdowns — 3×12</li></ul></div><div class="card"><div class="day">Tuesday — Back & Biceps</div><ul><li>Lat Pulldown — 4×10</li><li>Seated Row — 3×12</li><li>Deadlift — 3×6–8</li><li>Barbell Curl — 3×12</li><li>Hammer Curl — 3×12</li></ul></div><div class="card"><div class="day">Wednesday — Shoulders & Abs</div><ul><li>Overhead Press — 4×8–10</li><li>Lateral Raise — 3×12</li><li>Front Raise — 3×12</li><li>Shrugs — 4×12</li><li>Crunches + Plank — 3 sets</li></ul></div><div class="card"><div class="day">Thursday — Legs</div><ul><li>Squats — 4×8–10</li><li>Leg Press — 3×12</li><li>Leg Extension — 3×12</li><li>Hamstring Curl — 3×12</li><li>Calf Raises — 4×15</li></ul></div><div class="card"><div class="day">Friday — Chest & Back</div><ul><li>Incline Press — 4×10</li><li>Chest Fly — 3×12</li><li>Lat Pulldown — 4×10</li><li>Seated Row — 3×12</li><li>Pushups — 3 sets</li></ul></div><div class="card"><div class="day">Saturday — Arms + Abs</div><ul><li>Barbell Curl — 3×12</li><li>Hammer Curl — 3×12</li><li>Tricep Pushdown — 3×12</li><li>Skull Crusher — 3×10</li><li>Leg Raises — 3×15</li></ul></div></div></section>
+
+<section id="bmi"><div class="title"><h2>BMI <span>Calculator</span></h2></div><div class="bmi-box"><input type="number" id="height" placeholder="Enter height in cm"><input type="number" id="weight" placeholder="Enter weight in kg"><button class="btn" onclick="calculateBMI()">Calculate BMI</button><div class="result" id="result">Your BMI result will show here.</div></div></section>
+
+<section id="diet"><div class="title"><h2>Diet <span>Plan</span></h2></div><div class="workout-grid"><div class="card"><h3>Protein</h3><p>Eggs, paneer, dal, milk, curd, chicken and soya chunks for muscle recovery.</p></div><div class="card"><h3>Carbs</h3><p>Rice, roti, oats, potato and fruits for workout energy.</p></div><div class="card"><h3>Hydration</h3><p>Drink enough water and avoid junk food, cold drinks and excess sugar.</p></div></div></section>
+
+<section id="transformation"><div class="title"><h2>Body <span>Transformation</span></h2><p>Ajeet Singh fitness journey from 2023 to 2026.</p></div><div class="gallery-grid"><img src="transformation-main.jpg" alt="Ajeet 2023 to 2026 transformation"><img src="transformation-2023-2026.jpg" alt="Ajeet body transformation timeline"><img src="gym-photo-1.jpg" alt="Ajeet gym photo"></div></section>
+
+<section id="gallery"><div class="title"><h2>Gym <span>Gallery</span></h2></div><div class="gallery-grid"><img src="ajeet.jpg" alt="Ajeet Singh biceps photo"><img src="gym-photo-2.jpg" alt="Gym mirror photo"><img src="transformation-main.jpg" alt="Transformation photo"></div></section>
+
+<section class="contact" id="contact"><div class="title"><h2>Contact <span>Us</span></h2></div><p>📍 Sasamusa, Gopalganj, Bihar - 841505</p><p>Owner: Aditya Singh | Trainer: Ashok Sir</p><p> Instagram: <b style="color:#ffc400">@fit_with_ajeet_01</b></p><br><a href="https://www.instagram.com/fit_with_ajeet_01/" target="_blank" class="btn">Open Instagram</a></section>
+
+<footer><p><b style="color:#ffc400">SHREE HARI FITNESS</b> — Transform Your Body, Transform Your Life.</p><p>© 2026 Shree Hari Fitness. Created by Ajeet Singh.</p></footer>
+
+<script>
+function calculateBMI(){let h=document.getElementById('height').value;let w=document.getElementById('weight').value;let r=document.getElementById('result');if(!h||!w){r.innerHTML='Please enter both height and weight.';return;}h=h/100;let bmi=(w/(h*h)).toFixed(2);let cat=bmi<18.5?'Underweight':bmi<25?'Normal Weight':bmi<30?'Overweight':'Obese';r.innerHTML='Your BMI is <b style="color:#ffc400">'+bmi+'</b> — '+cat;}
+</script>
+</body>
+</html>
